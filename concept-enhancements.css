@@ -1,0 +1,35 @@
+/* Shared rhythm and mobile refinements across concept websites */
+:root{--space-gutter:clamp(1.25rem,6vw,6rem);--space-section:clamp(4.5rem,8vw,7.5rem)}
+body{overflow-x:clip}img{max-width:100%}h1,h2,h3{overflow-wrap:break-word;text-wrap:balance}p{line-height:1.75}
+.wrap{width:min(100% - (2 * var(--space-gutter)),87.5rem);max-width:none;margin-inline:auto;padding-inline:0}
+.top{padding:1.35rem var(--space-gutter);gap:1.5rem}.banner{padding:.7rem var(--space-gutter);line-height:1.5}
+.hero-copy{padding:clamp(4rem,8vw,8rem) var(--space-gutter)}
+.page-top{padding:clamp(5rem,9vw,9rem) var(--space-gutter)!important}
+.intro{padding:var(--space-section) var(--space-gutter)}
+.band,.detail,.picture,.contact{padding-block:var(--space-section);padding-inline:0}
+.picture,.contact,.founder-block{gap:clamp(2rem,6vw,6rem)}
+.extra-section,.founder-block{padding:var(--space-section) var(--space-gutter)}
+.extra-inner{gap:clamp(2rem,6vw,6rem)}
+.cols,.gallery{gap:clamp(1rem,2.5vw,2rem)}
+.card{padding:clamp(1.4rem,3vw,2.5rem);min-width:0}.card h3{line-height:1.25}.card p{margin-bottom:1.25rem}.card a{text-decoration:underline;text-underline-offset:.25rem}
+.btn,.menu,.form button{min-height:44px;align-items:center}.form{gap:1.2rem}.form label{gap:.45rem}.form input,.form textarea,.form select{min-height:48px;padding:.8rem 1rem}
+.footer{padding:clamp(3.5rem,6vw,5rem) var(--space-gutter);gap:2rem}.footlinks{gap:.8rem 1.5rem}.footlinks a{padding:.4rem 0}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.card,.btn,.gallery img{transition:transform .35s ease,opacity .35s ease,box-shadow .35s ease}
+@media(hover:hover){.card:hover{transform:translateY(-4px)}.btn:hover{transform:translateY(-2px)}}
+@media(max-width:800px){
+ .wrap{width:calc(100% - (2 * var(--space-gutter)))}
+ .top{padding:1rem var(--space-gutter)}.nav{padding:1rem 0 1.5rem;gap:.5rem}.nav a:not(.btn){padding:.55rem 0}
+ .hero{grid-template-columns:minmax(0,1fr);gap:0}.hero-copy{padding:4rem var(--space-gutter)}
+ .hero img{width:100%;height:auto;min-height:0;aspect-ratio:4/3}.hero img[style]{min-height:0}
+ .overlay{min-height:70svh}.overlay .hero-copy{padding:5rem var(--space-gutter);text-align:left;margin:0}
+ .page-top{min-height:70svh;padding:5rem var(--space-gutter)!important}
+ .page-top h1,.hero h1{font-size:clamp(2.6rem,10vw,4.5rem);line-height:1.04}
+ .picture,.contact,.founder-block,.extra-inner{grid-template-columns:minmax(0,1fr);gap:2rem}
+ .picture img,.founder-block img{height:auto;aspect-ratio:4/3}.gallery{grid-template-columns:minmax(0,1fr)}
+ .gallery img,.gallery img:nth-child(3){grid-column:auto;height:auto;aspect-ratio:4/3}.cols{grid-template-columns:minmax(0,1fr)}
+ .card{padding:1.5rem}.footer{display:block}.footlinks{margin-top:1.5rem}
+}
+@media(max-width:380px){.brand{font-size:1.15rem}.banner{font-size:.72rem}.hero h1,.page-top h1{font-size:clamp(2.2rem,10vw,3rem)}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(hover:hover){.gallery{overflow:hidden}.gallery img:hover{transform:scale(1.015)}.nav a:not(.btn):hover{opacity:.68}.footlinks a:hover{opacity:.7}}
