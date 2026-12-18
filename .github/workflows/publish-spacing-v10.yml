@@ -1,0 +1,33 @@
+name: Publish spacing v10
+on:
+  push:
+    paths:
+      - ".github/workflows/publish-spacing-v10.yml"
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Append spacing CSS and cache-bust to v10
+        run: |
+          cat >> akoms-brand.css <<'CSS'
+
+          :root{--ak-gutter:clamp(18px,5vw,72px);--ak-section:clamp(64px,9vw,128px);--ak-max:1240px}
+          .wrap,.container{width:min(var(--ak-max),calc(100% - 2*var(--ak-gutter)))!important;margin-left:auto!important;margin-right:auto!important}
+          main>section{padding-top:var(--ak-section);padding-bottom:var(--ak-section)}
+          h1,h2,h3{overflow-wrap:break-word;line-height:1.05}
+          p{line-height:1.7}
+          article,.insight,.card{padding:clamp(20px,3vw,32px)}
+          img,video{max-width:100%;height:auto}
+          a,button{min-height:44px}
+          @media(max-width:760px){:root{--ak-gutter:18px;--ak-section:64px}h1{font-size:clamp(38px,11vw,56px)!important}h2{font-size:clamp(30px,8.5vw,42px)!important}.ak-chat-btn{bottom:84px!important}}
+          CSS
+          sed -i 's/v=9/v=10/g; s/v9/v10/g' ./*.html
+          rm .github/workflows/publish-spacing-v10.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish spacing and cache-bust AKOMS brand assets to v10"
+          git push
