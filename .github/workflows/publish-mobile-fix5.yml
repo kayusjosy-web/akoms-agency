@@ -1,0 +1,41 @@
+name: Publish AKOMS mobile fix5
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-mobile-fix5.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip root files
+        run: |
+          set -eu
+          rm -rf /tmp/akoms-fix5
+          mkdir -p /tmp/akoms-fix5
+          unzip -o AKOMS-mobile-fix5.zip -d /tmp/akoms-fix5
+          find /tmp/akoms-fix5 -maxdepth 3 -print
+          src=/tmp/akoms-fix5
+          count=$(find "$src" -maxdepth 1 -type f ! -name '.DS_Store' | wc -l | tr -d ' ')
+          if [ "$count" -eq 0 ]; then
+            src=$(find /tmp/akoms-fix5 -mindepth 1 -maxdepth 1 -type d ! -name '__MACOSX' | head -n 1)
+          fi
+          echo "Source directory: $src"
+          find "$src" -maxdepth 1 -type f ! -name '.DS_Store' ! -name 'AKOMS-mobile-fix5.zip' -exec cp -f {} ./ \;
+          ls -l index.html akoms-brand.css akoms-brand.js
+          grep -n 'akoms-brand' index.html || true
+          grep -n 'ak-social' akoms-brand.css || true
+          grep -q 'akoms-brand.css?v=6' index.html
+          grep -q 'akoms-brand.js?v=6' index.html
+          grep -q 'ak-social' akoms-brand.css
+          grep -Eq 'position:[[:space:]]*static' akoms-brand.css
+          rm -f AKOMS-mobile-fix5.zip .github/workflows/publish-mobile-fix5.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Publish AKOMS social nav fix cache bust v6'
+          git push
