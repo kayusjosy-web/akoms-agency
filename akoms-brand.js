@@ -7,3 +7,4 @@ box.innerHTML=`<h2>Hi, I’m the AKOMS assistant</h2><p>Tell me what you need. I
 document.body.append(btn,box);
 btn.onclick=()=>{box.classList.toggle('open');btn.setAttribute('aria-expanded',box.classList.contains('open'))};
 box.querySelector('#aksend').onclick=()=>{const t=`Hi Akoms, I am ${box.querySelector('#akn').value||'a visitor'}. I need ${box.querySelector('#aks').value}. ${box.querySelector('#akm').value}`;open('https://wa.me/2347025902069?text='+encodeURIComponent(t),'_blank')};
+document.querySelector('.hero')?.addEventListener('pointerdown',e=>{const h=e.currentTarget,r=h.getBoundingClientRect(),d=document.createElement('div');d.className='ak-ripple';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';h.append(d);setTimeout(()=>d.remove(),1500)});
