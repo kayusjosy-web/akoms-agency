@@ -1,0 +1,120 @@
+name: AKOMS simplify hero v11
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/akoms-simplify-hero-v11.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: akoms-simplify-hero-v11
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Simplify hero in index.html and cache-bust root HTML to v11
+        run: |
+          python3 <<'PY'
+          import re
+          from pathlib import Path
+
+          headline = "Digital experiences that move your business forward."
+          sentence = "Websites, design and automation made for the people you want to reach."
+          index = Path("index.html")
+          s = index.read_text(encoding="utf-8")
+          original = s
+          schema_before = s.count("application/ld+json")
+          for marker in ("gateway-architecture", "customer-eyes", "akoms-brand.css", "akoms-brand.js"):
+              assert marker in s, f"missing preserved marker: {marker}"
+
+          s, n = re.subn(r"<span data-akoms-hero>[^<]*premium websites[^<]*</span>", f"<span data-akoms-hero>{headline}</span>", s, count=1)
+          if n:
+              print("headline: replaced apex SEO headline")
+          else:
+              s, n = re.subn(r"<h1>A BEAUTIFUL<br>WAY TO <em>GROW\.</em></h1>", f'<h1 style="font-size:clamp(2.35rem,5vw,4.4rem);line-height:1.05;letter-spacing:-.02em">{headline}</h1>', s, count=1)
+              if n:
+                  print("headline: replaced public headline and mirrored apex H1 size")
+              else:
+                  assert headline in s, "old headline not found"
+                  print("headline: already simplified")
+
+          s, n = re.subn(r'(<p style="font-family:Georgia,serif;[^"]*">)A beautiful way to grow\.(</p>)', r"\g<1>" + sentence + r"\g<2>", s, count=1)
+          if n:
+              print("sentence: replaced apex hero tagline sentence")
+          else:
+              s, n = re.subn(r"<p>You.ve built something worth believing in\. Let.s help the world see it through thoughtful websites, design and digital experiences\.</p>", f"<p>{sentence}</p>", s, count=1)
+              if n:
+                  print("sentence: replaced public hero paragraph")
+              else:
+                  assert sentence in s, "old hero sentence not found"
+                  print("sentence: already simplified")
+
+          seo_match = re.search(r'<p>Founded by <a href="akoms-kayode\.html".*?</p>', s, flags=re.S)
+          if seo_match:
+              seo = seo_match.group(0)
+              anchor = "<h2>AKOMS Agency Apex, in short</h2></div>"
+              assert s.count(anchor) == 1, "Quick answers anchor not found exactly once"
+              if s.index(seo) < s.index(anchor):
+                  s = s.replace(seo, "", 1).replace(anchor, anchor + seo, 1)
+                  assert s.count(seo) == 1, "SEO paragraph was not preserved exactly once"
+                  assert s.index(seo) > s.index(anchor), "SEO paragraph was not moved lower"
+                  print("seo paragraph: moved from hero into Quick answers section")
+              else:
+                  print("seo paragraph: already lower on page")
+          else:
+              print("seo paragraph: absent in this repo, nothing to move")
+
+          old_actions = '<div class="actions"><a class="pill white" href="portfolio.html">Explore our work</a><a class="pill" href="contact.html">Start a conversation</a></div>'
+          new_actions = '<div class="actions"><a class="pill white" href="portfolio.html">Explore our work</a><a class="pill" href="contact.html">Let\'s talk</a></div>'
+          if old_actions in s:
+              assert s.count(old_actions) == 1, "hero actions not found exactly once"
+              s = s.replace(old_actions, new_actions, 1)
+              print("buttons: Explore our work / Let's talk")
+          else:
+              assert new_actions in s, "hero actions not found"
+              print("buttons: already updated")
+
+          assert headline in s and sentence in s and new_actions in s
+          assert s.count("application/ld+json") == schema_before, "SEO schema count changed"
+          for marker in ("gateway-architecture", "customer-eyes", "akoms-brand.css", "akoms-brand.js"):
+              assert marker in s, f"preserved marker lost: {marker}"
+          if s != original:
+              index.write_text(s, encoding="utf-8")
+              print("index.html: hero updated")
+          else:
+              print("index.html: hero already up to date")
+
+          changed = []
+          total = 0
+          for path in sorted(Path(".").glob("*.html")):
+              text = path.read_text(encoding="utf-8")
+              new_text, n = re.subn(r"\?v=10(?![0-9])", "?v=11", text)
+              if n:
+                  path.write_text(new_text, encoding="utf-8")
+                  changed.append(f"{path.name}:{n}")
+                  total += n
+          print(f"cache v10 to v11 root HTML: {total} replacements in {len(changed)} files: {', '.join(changed)}")
+          assert total > 0 or "?v=11" in index.read_text(encoding="utf-8"), "no v10 cache references found"
+          for path in sorted(Path(".").glob("*.html")):
+              assert not re.search(r"\?v=10(?![0-9])", path.read_text(encoding="utf-8")), f"v10 remains in {path.name}"
+          print("done")
+          PY
+      - name: Commit, self-delete workflow, and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/akoms-simplify-hero-v11.yml
+          git add -- *.html
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "No changes to commit"; exit 1; fi
+          git commit -m "Publish simplified hero and cache-bust AKOMS brand assets to v11"
+          git push origin HEAD:main
