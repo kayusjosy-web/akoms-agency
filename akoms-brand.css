@@ -28,3 +28,11 @@ img,video{max-width:100%;height:auto}
 .ak-chat-btn{bottom:86px!important}.ak-chat{bottom:146px!important}
 main>img[src="assets/akoms-logo.png"]{display:block;margin:0 auto;width:min(240px,70vw)!important}
 @media(max-width:760px){.ak-chat-btn{bottom:76px!important}.ak-chat{bottom:136px!important}}
+.ak-social{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;scrollbar-width:none}
+.ak-social a{flex:0 0 auto!important;width:auto!important}
+@media(max-width:760px){
+ .hero{min-height:auto!important;padding:28px 18px 90px!important;overflow:hidden!important}
+ .hero-inner{width:100%!important;max-width:100%!important}
+ .hero img{position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important;height:auto!important;margin-top:18px}
+ .hero a,.hero .pill{display:inline-flex!important;margin:6px 6px 0 0!important}
+}
