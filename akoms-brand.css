@@ -44,3 +44,6 @@ main>img[src="assets/akoms-logo.png"]{display:block;margin:0 auto;width:min(240p
  h1,h2,h3,p{margin-left:0!important;margin-right:0!important}
  .card,article{max-width:100%!important}
 }
+.ak-social{position:static!important;display:flex!important;flex-direction:row!important;align-items:center!important;background:transparent!important}
+.ak-social a{display:inline-flex!important;width:auto!important;max-width:max-content!important;white-space:nowrap}
+@media(max-width:760px){.hero .actions{flex-direction:column;align-items:stretch}.hero .actions a{width:100%;justify-content:center}}
