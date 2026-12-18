@@ -1,0 +1,1 @@
+(()=>{const stage=document.querySelector('.rooms-stage');if(!stage)return;document.querySelectorAll('[data-room]').forEach(button=>button.addEventListener('click',()=>{stage.classList.remove('is-arriving');void stage.offsetWidth;stage.classList.add('is-arriving')}));stage.addEventListener('animationend',()=>stage.classList.remove('is-arriving'))})();
