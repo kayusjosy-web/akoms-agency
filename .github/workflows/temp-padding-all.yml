@@ -1,0 +1,35 @@
+name: temp-padding-all
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Append padding and About rules and remove workflow
+        run: |
+          if ! grep -qF '.section-head{display:block' akoms-brand.css; then
+            cat >> akoms-brand.css <<'CSS'
+
+          .container{width:min(1200px,calc(100% - 36px))!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+          .section{padding-left:0!important;padding-right:0!important}
+          .section-head{display:block!important;max-width:100%}
+          .section-head h2{overflow-wrap:break-word}
+          details{padding-left:4px;padding-right:4px;box-sizing:border-box}
+          @media(min-width:761px){.container{width:min(1200px,calc(100% - 10vw))!important}}
+          main .wrap{max-width:1200px;margin-left:auto;margin-right:auto}
+          .insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+          .insight{border:1px solid #ffffff33;border-radius:20px;padding:24px}
+          details{border-top:1px solid #ffffff33;padding:18px 4px}
+          summary{cursor:pointer;font-weight:700}
+          main ol li{margin:14px 0;line-height:1.7}
+          main video{display:block;margin:20px auto}
+          CSS
+          fi
+          rm -f .github/workflows/temp-padding-all.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add akoms-brand.css .github/workflows/temp-padding-all.yml
+          git commit -m "Fix padding/margins and About alignment"
+          git push
