@@ -80,3 +80,13 @@ main video{display:block;margin:20px auto}
 .ak-aperture:after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:repeating-radial-gradient(ellipse at 50% 120%,transparent 0 24px,#9fd8c644 25px 27px);pointer-events:none}
 .cta{background:linear-gradient(180deg,transparent,#06231c)}
 @media(prefers-reduced-motion:reduce){.hero:after,.ak-ripple{animation:none!important}}
+
+:root{--ak-gutter:clamp(18px,5vw,72px);--ak-section:clamp(64px,9vw,128px);--ak-max:1240px}
+.wrap,.container{width:min(var(--ak-max),calc(100% - 2*var(--ak-gutter)))!important;margin-left:auto!important;margin-right:auto!important}
+main>section{padding-top:var(--ak-section);padding-bottom:var(--ak-section)}
+h1,h2,h3{overflow-wrap:break-word;line-height:1.05}
+p{line-height:1.7}
+article,.insight,.card{padding:clamp(20px,3vw,32px)}
+img,video{max-width:100%;height:auto}
+a,button{min-height:44px}
+@media(max-width:760px){:root{--ak-gutter:18px;--ak-section:64px}h1{font-size:clamp(38px,11vw,56px)!important}h2{font-size:clamp(30px,8.5vw,42px)!important}.ak-chat-btn{bottom:84px!important}}
