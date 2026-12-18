@@ -90,3 +90,5 @@ article,.insight,.card{padding:clamp(20px,3vw,32px)}
 img,video{max-width:100%;height:auto}
 a,button{min-height:44px}
 @media(max-width:760px){:root{--ak-gutter:18px;--ak-section:64px}h1{font-size:clamp(38px,11vw,56px)!important}h2{font-size:clamp(30px,8.5vw,42px)!important}.ak-chat-btn{bottom:84px!important}}
+
+@media(max-width:760px){.hero{padding:36px 18px 64px!important}.hero .eyebrow{font-size:11px!important;letter-spacing:.14em!important}.hero-inner p{font-size:1.12rem!important;line-height:1.55!important;max-width:32ch;margin:.6em auto 1.1em!important}.hero .actions{flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:10px}.hero .actions a{width:auto!important;min-height:48px}}
