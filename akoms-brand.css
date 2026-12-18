@@ -24,3 +24,7 @@ img,video{max-width:100%;height:auto}
  .founder-media{grid-template-columns:1fr!important}
  nav.agency-nav{flex-wrap:wrap!important;gap:8px!important}
 }
+.logo{display:inline-flex!important;align-items:center!important;gap:8px}
+.ak-chat-btn{bottom:86px!important}.ak-chat{bottom:146px!important}
+main>img[src="assets/akoms-logo.png"]{display:block;margin:0 auto;width:min(240px,70vw)!important}
+@media(max-width:760px){.ak-chat-btn{bottom:76px!important}.ak-chat{bottom:136px!important}}
