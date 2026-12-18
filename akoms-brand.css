@@ -57,3 +57,4 @@ body>.ak-social a{flex:0 0 auto!important}
  main>section>.wrap,main>.wrap{padding-left:18px!important;padding-right:18px!important;width:100%!important;box-sizing:border-box!important}
  .hero{height:auto!important}
 }
+@media(max-width:760px){main>section{grid-template-columns:1fr!important}}
