@@ -36,3 +36,11 @@ main>img[src="assets/akoms-logo.png"]{display:block;margin:0 auto;width:min(240p
  .hero img{position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important;height:auto!important;margin-top:18px}
  .hero a,.hero .pill{display:inline-flex!important;margin:6px 6px 0 0!important}
 }
+@media(max-width:760px){
+ *{box-sizing:border-box!important}
+ body{margin:0!important}
+ main>section,.wrap{padding-left:18px!important;padding-right:18px!important;margin-left:auto!important;margin-right:auto!important;max-width:100%!important}
+ section{margin-top:0!important;margin-bottom:0!important}
+ h1,h2,h3,p{margin-left:0!important;margin-right:0!important}
+ .card,article{max-width:100%!important}
+}
